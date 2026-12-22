@@ -9,7 +9,7 @@ Las imágenes actuales en `assets/galeria/` son fotografías editoriales de mues
 - `hero.jpg` — Portada principal / Boda (foto real optimizada)
 - `boda-01.jpg` … `boda-07.jpg` — Bodas (fotos reales optimizadas)
 - `15anos-01.jpg` … `15anos-06.jpg` — 15 Años (fotos reales optimizadas)
-- `equina-01.jpg` — Fotografía Equina
+- `equina-01.jpg` … `equina-06.jpg` — Fotografía Equina (fotos reales optimizadas)
 - `taurina-01.jpg` … `taurina-06.jpg` — Fotografía Taurina (fotos reales optimizadas)
 - `deporte-01.jpg` — Deportes
 - `eventos-01.jpg` — Eventos (conciertos, eventos privados, etc.)
