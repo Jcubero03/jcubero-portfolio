@@ -1,0 +1,177 @@
+/* ==========================================================================
+   JCubero Photography — Interacciones del Portafolio
+   ========================================================================== */
+
+(function () {
+  "use strict";
+
+  const WA_BASE = "https://wa.me/50688311059?text=";
+
+  // Header scroll state + hero reveal
+  const header = document.getElementById("site-header");
+  const hero = document.getElementById("inicio");
+  requestAnimationFrame(() => hero && hero.classList.add("is-ready"));
+
+  function updateHeader() {
+    if (!header) return;
+    header.classList.toggle("is-scrolled", window.scrollY > 36);
+  }
+  window.addEventListener("scroll", updateHeader, { passive: true });
+  updateHeader();
+
+  // Mobile navigation
+  const navToggle = document.getElementById("nav-toggle");
+  const navLinks = document.getElementById("nav-links");
+  if (navToggle && navLinks) {
+    navToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("is-open");
+      navToggle.setAttribute("aria-expanded", String(open));
+    });
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // Scroll reveal observer
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add("is-visible"));
+  }
+
+  // Gallery filtering
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cat = btn.dataset.filter;
+      filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      galleryItems.forEach((item) => {
+        const match = cat === "todo" || item.dataset.category === cat;
+        item.classList.toggle("is-hidden", !match);
+      });
+    });
+  });
+
+  // Fullscreen Lightbox
+  const lightbox = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lightbox-img");
+  const lbCat = document.getElementById("lightbox-cat");
+  const lbTitle = document.getElementById("lightbox-title");
+  const lbCta = document.getElementById("lightbox-cta");
+  const lbClose = document.getElementById("lightbox-close");
+  const lbPrev = document.getElementById("lightbox-prev");
+  const lbNext = document.getElementById("lightbox-next");
+
+  let visibleItems = [];
+  let currentIndex = 0;
+
+  function refreshVisible() {
+    visibleItems = galleryItems.filter((el) => !el.classList.contains("is-hidden"));
+  }
+
+  function showSlide(index) {
+    if (!visibleItems.length) return;
+    currentIndex = (index + visibleItems.length) % visibleItems.length;
+    const item = visibleItems[currentIndex];
+    const img = item.querySelector("img");
+    const cat = item.dataset.label || item.dataset.category;
+    const title = item.dataset.title || img.alt;
+
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbCat.textContent = cat;
+    lbTitle.textContent = title;
+    const msg = `¡Hola José! Vi "${title}" (${cat}) en tu portafolio y me gustaría cotizar un servicio similar.`;
+    lbCta.href = WA_BASE + encodeURIComponent(msg);
+  }
+
+  function openLightbox(item) {
+    refreshVisible();
+    const idx = visibleItems.indexOf(item);
+    showSlide(idx >= 0 ? idx : 0);
+    lightbox.classList.add("is-open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  galleryItems.forEach((item) => {
+    item.addEventListener("click", () => openLightbox(item));
+    item.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLightbox(item);
+      }
+    });
+  });
+
+  if (lbClose) lbClose.addEventListener("click", closeLightbox);
+  if (lbPrev) lbPrev.addEventListener("click", () => showSlide(currentIndex - 1));
+  if (lbNext) lbNext.addEventListener("click", () => showSlide(currentIndex + 1));
+
+  if (lightbox) {
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+
+  // Terms & Privacy Modal
+  const termsModal = document.getElementById("terms-modal");
+  const openTermsBtn = document.getElementById("open-terms");
+  const closeTermsBtn = document.getElementById("close-terms");
+
+  function openTerms() {
+    if (!termsModal) return;
+    termsModal.classList.add("is-open");
+    termsModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeTerms() {
+    if (!termsModal) return;
+    termsModal.classList.remove("is-open");
+    termsModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  if (openTermsBtn) openTermsBtn.addEventListener("click", openTerms);
+  if (closeTermsBtn) closeTermsBtn.addEventListener("click", closeTerms);
+  if (termsModal) {
+    termsModal.addEventListener("click", (e) => {
+      if (e.target === termsModal) closeTerms();
+    });
+  }
+
+  // Keyboard navigation
+  document.addEventListener("keydown", (e) => {
+    if (lightbox && lightbox.classList.contains("is-open")) {
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") showSlide(currentIndex - 1);
+      if (e.key === "ArrowRight") showSlide(currentIndex + 1);
+    } else if (termsModal && termsModal.classList.contains("is-open") && e.key === "Escape") {
+      closeTerms();
+    }
+  });
+})();
