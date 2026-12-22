@@ -54,20 +54,28 @@
     reveals.forEach((el) => el.classList.add("is-visible"));
   }
 
-  // Gallery filtering
+  // Gallery filtering ("Todo" displays featured highlights; category tabs show every photo)
   const filterBtns = document.querySelectorAll(".filter-btn");
   const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
+
+  function applyFilter(cat) {
+    galleryItems.forEach((item) => {
+      const isFeatured = item.dataset.featured === "true";
+      const match = cat === "todo" ? isFeatured : item.dataset.category === cat;
+      item.classList.toggle("is-hidden", !match);
+      if (match) item.classList.add("is-visible");
+    });
+  }
 
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const cat = btn.dataset.filter;
       filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-      galleryItems.forEach((item) => {
-        const match = cat === "todo" || item.dataset.category === cat;
-        item.classList.toggle("is-hidden", !match);
-      });
+      applyFilter(cat);
     });
   });
+
+  applyFilter("todo");
 
   // Fullscreen Lightbox
   const lightbox = document.getElementById("lightbox");

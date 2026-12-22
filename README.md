@@ -8,7 +8,7 @@ Las imágenes actuales en `assets/galeria/` son fotografías editoriales de mues
 
 - `hero.jpg` — Portada principal (`16:9`)
 - `boda-01.jpg` — Bodas
-- `15anos-01.jpg` — 15 Años
+- `15anos-01.jpg` … `15anos-06.jpg` — 15 Años (fotos reales optimizadas)
 - `equina-01.jpg` — Fotografía Equina
 - `taurina-01.jpg` — Fotografía Taurina
 - `deporte-01.jpg` — Deportes
