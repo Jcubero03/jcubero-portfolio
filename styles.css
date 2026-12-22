@@ -529,8 +529,32 @@ button {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 6px;
+  gap: 8px;
   white-space: nowrap;
+}
+
+.service-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line-gold);
+  background: rgba(240, 192, 0, 0.06);
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--ease), border-color 0.25s ease;
+}
+
+.service-cta:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #070709;
+  transform: translateY(-1px);
 }
 
 .service-price {
@@ -629,6 +653,176 @@ button {
 
 .press-link:hover {
   color: var(--gold);
+}
+
+/* ---------- Booking / Reservar ---------- */
+.booking-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.booking-info h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.08;
+  margin-bottom: 16px;
+}
+
+.booking-info > p {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  max-width: 440px;
+}
+
+.booking-steps {
+  list-style: none;
+  margin-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.booking-steps li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+
+.step-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  padding-top: 3px;
+}
+
+.booking-steps strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.booking-steps span {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.booking-hours {
+  margin-top: 22px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.booking-form {
+  background: var(--bg-card);
+  border: 1px solid var(--line-gold);
+  border-radius: 18px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-field label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #0b0b0f;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color-scheme: dark;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: var(--text-soft);
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: #0f0f15;
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 92px;
+}
+
+.booking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.booking-note {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+}
+
+.booking-status {
+  display: none;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--line-gold);
+  background: rgba(240, 192, 0, 0.08);
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.booking-status.is-visible {
+  display: block;
+}
+
+.booking-status.is-error {
+  border-color: rgba(255, 110, 110, 0.55);
+  background: rgba(255, 110, 110, 0.08);
+}
+
+.booking-status a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* ---------- Contact CTA ---------- */
@@ -950,8 +1144,12 @@ button {
     margin-top: 6px;
   }
   .about-grid,
+  .booking-grid,
   .contact-box {
     grid-template-columns: 1fr;
+  }
+  .booking-form {
+    padding: 28px 22px;
   }
   .contact-media {
     min-height: 240px;
@@ -1005,6 +1203,9 @@ button {
   }
   .about-credentials {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .form-row {
+    grid-template-columns: 1fr;
   }
   .site-footer {
     padding: 40px 0 112px;

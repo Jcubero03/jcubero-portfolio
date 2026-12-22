@@ -182,4 +182,92 @@
       closeTerms();
     }
   });
+
+  // Booking / Reservar form
+  const bookingForm = document.getElementById("booking-form");
+  const bookingEmailBtn = document.getElementById("booking-email");
+  const bookingStatus = document.getElementById("booking-status");
+  const dateInput = document.getElementById("res-fecha");
+
+  if (dateInput) {
+    const now = new Date();
+    const yyyy = now.getFullYear();
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const dd = String(now.getDate()).padStart(2, "0");
+    dateInput.min = `${yyyy}-${mm}-${dd}`;
+  }
+
+  function formatDateCR(isoDate) {
+    if (!isoDate) return "";
+    const [y, m, d] = isoDate.split("-");
+    return d && m && y ? `${d}/${m}/${y}` : isoDate;
+  }
+
+  function showBookingStatus(html, isError) {
+    if (!bookingStatus) return;
+    bookingStatus.innerHTML = html;
+    bookingStatus.classList.add("is-visible");
+    bookingStatus.classList.toggle("is-error", Boolean(isError));
+  }
+
+  function collectBookingData() {
+    const nombre = (document.getElementById("res-nombre")?.value || "").trim();
+    const telefono = (document.getElementById("res-telefono")?.value || "").trim();
+    const servicio = (document.getElementById("res-servicio")?.value || "").trim();
+    const fecha = (document.getElementById("res-fecha")?.value || "").trim();
+    const lugar = (document.getElementById("res-lugar")?.value || "").trim();
+    const detalles = (document.getElementById("res-detalles")?.value || "").trim();
+
+    if (!nombre || !telefono || !servicio || !fecha || !lugar) {
+      showBookingStatus("Por favor completa todos los campos marcados con <strong>*</strong> para preparar tu solicitud.", true);
+      return null;
+    }
+
+    const lines = [
+      "¡Hola José! Quiero solicitar una reserva con JCubero Photography:",
+      "",
+      `• Nombre: ${nombre}`,
+      `• Teléfono: ${telefono}`,
+      `• Servicio: ${servicio}`,
+      `• Fecha: ${formatDateCR(fecha)}`,
+      `• Lugar: ${lugar}`,
+    ];
+    if (detalles) lines.push(`• Detalles: ${detalles}`);
+    lines.push("", "¿Tienes disponibilidad para esa fecha y me puedes enviar cotización?");
+
+    return {
+      nombre,
+      servicio,
+      fechaCR: formatDateCR(fecha),
+      message: lines.join("\n"),
+    };
+  }
+
+  if (bookingForm) {
+    bookingForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = collectBookingData();
+      if (!data) return;
+      const url = WA_BASE + encodeURIComponent(data.message);
+      window.open(url, "_blank", "noopener");
+      showBookingStatus(
+        `Solicitud lista para <strong>${data.servicio}</strong> (${data.fechaCR}). Si no se abrió WhatsApp automáticamente, <a href="${url}" target="_blank" rel="noopener">haz clic aquí para enviarla</a>.`,
+        false
+      );
+    });
+  }
+
+  if (bookingEmailBtn) {
+    bookingEmailBtn.addEventListener("click", () => {
+      const data = collectBookingData();
+      if (!data) return;
+      const subject = `Solicitud de reserva: ${data.servicio} (${data.fechaCR})`;
+      const mailto = `mailto:jcuberophotography@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(data.message)}`;
+      window.location.href = mailto;
+      showBookingStatus(
+        `Se abrió tu correo con la solicitud para <strong>${data.servicio}</strong> (${data.fechaCR}). Si prefieres, <a href="${WA_BASE + encodeURIComponent(data.message)}" target="_blank" rel="noopener">envíala por WhatsApp aquí</a>.`,
+        false
+      );
+    });
+  }
 })();
