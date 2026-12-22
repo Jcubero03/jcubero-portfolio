@@ -11,7 +11,7 @@ Las imágenes actuales en `assets/galeria/` son fotografías editoriales de mues
 - `15anos-01.jpg` … `15anos-06.jpg` — 15 Años (fotos reales optimizadas)
 - `equina-01.jpg` … `equina-06.jpg` — Fotografía Equina (fotos reales optimizadas)
 - `taurina-01.jpg` … `taurina-06.jpg` — Fotografía Taurina (fotos reales optimizadas)
-- `deporte-01.jpg` — Deportes
+- `deporte-01.jpg` … `deporte-06.jpg` — Deportes (Rally, MTB y Fútbol — fotos reales optimizadas)
 - `eventos-01.jpg` — Eventos (conciertos, eventos privados, etc.)
 - `gastronomia-01.jpg` … `gastronomia-06.jpg` — Gastronomía (fotos reales optimizadas)
 - `sobre-mi.jpg` — Foto vertical de José Cubero Castro
