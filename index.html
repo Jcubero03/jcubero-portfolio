@@ -1,27 +1,46 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-CR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>JCubero Photography | Portafolio de Fotografía, Video y Publicidad en Costa Rica</title>
+    <title>JCubero Photography | Fotógrafo en Guatuso y todo Costa Rica</title>
     <meta
       name="description"
-      content="Portafolio oficial de José Cubero Castro (JCubero Photography) en San Rafael de Guatuso, Costa Rica. Cobertura de bodas, 15 años, eventos equinos, taurinos, gastronomía, deportes, eventos y publicidad."
+      content="Portafolio oficial de José Cubero Castro en San Rafael de Guatuso, Costa Rica. Fotografía de bodas, 15 años, equino, taurino, gastronomía, deportes y eventos."
     />
     <meta name="author" content="José Cubero Castro" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="geo.region" content="CR-A" />
+    <meta name="geo.placename" content="San Rafael de Guatuso, Alajuela, Costa Rica" />
+    <link rel="canonical" href="https://jcuberophotography.com/" />
 
-    <!-- Open Graph / Social -->
+    <!-- Open Graph / WhatsApp / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="JCubero Photography — Portafolio Oficial" />
+    <meta property="og:site_name" content="JCubero Photography" />
+    <meta property="og:url" content="https://jcuberophotography.com/" />
+    <meta property="og:title" content="JCubero Photography | Fotógrafo en Guatuso y todo Costa Rica" />
     <meta property="og:description" content="Capturando momentos, contando historias. Bodas, 15 años, equino, taurino, gastronomía, deportes, eventos y publicidad en todo Costa Rica." />
-    <meta property="og:image" content="assets/galeria/hero.jpg" />
+    <meta property="og:image" content="https://jcuberophotography.com/assets/galeria/hero.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1800" />
+    <meta property="og:image:height" content="1200" />
+    <meta property="og:image:alt" content="Primer baile de bodas fotografiado por JCubero Photography en Costa Rica" />
     <meta property="og:locale" content="es_CR" />
+
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="JCubero Photography | Fotógrafo en Guatuso y todo Costa Rica" />
+    <meta name="twitter:description" content="Capturando momentos, contando historias. Bodas, 15 años, equino, taurino, gastronomía, deportes y eventos en Costa Rica." />
+    <meta name="twitter:image" content="https://jcuberophotography.com/assets/galeria/hero.jpg" />
+    <meta name="twitter:image:alt" content="Primer baile de bodas fotografiado por JCubero Photography en Costa Rica" />
 
     <link rel="icon" type="image/png" href="assets/logo.png" />
+    <link rel="apple-touch-icon" href="assets/logo.png" />
+    <link rel="manifest" href="site.webmanifest" />
 
-    <!-- Google Fonts -->
+    <!-- LCP Hero Preload & Google Fonts -->
+    <link rel="preload" as="image" href="assets/galeria/hero.jpg" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -31,28 +50,157 @@
 
     <link rel="stylesheet" href="styles.css?v=4" />
 
-    <!-- Schema.org Local SEO -->
+    <!-- Schema.org Local SEO & Services (@graph) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Photographer",
-        "name": "JCubero Photography",
-        "founder": "José Cubero Castro",
-        "url": "https://www.jcuberophotography.com",
-        "telephone": "+50688311059",
-        "email": "jcuberophotography@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "San Rafael de Guatuso",
-          "addressRegion": "Alajuela",
-          "addressCountry": "CR"
-        },
-        "openingHours": "Mo-Su 07:00-19:00",
-        "sameAs": [
-          "https://www.instagram.com/jcubero_photography/",
-          "https://www.youtube.com/@JCuberoPhotography",
-          "https://www.tiktok.com/@jcubero_photography",
-          "https://www.facebook.com/people/JCubero-Photography/61557411845272/"
+        "@graph": [
+          {
+            "@type": "Photographer",
+            "@id": "https://jcuberophotography.com/#business",
+            "name": "JCubero Photography",
+            "alternateName": "@jcubero_photography",
+            "description": "Fotografía editorial, video y cobertura profesional de bodas, 15 años, eventos equinos, taurinos, gastronomía, deportes y eventos en todo Costa Rica.",
+            "url": "https://jcuberophotography.com/",
+            "image": [
+              "https://jcuberophotography.com/assets/galeria/hero.jpg",
+              "https://jcuberophotography.com/assets/galeria/15anos-01.jpg",
+              "https://jcuberophotography.com/assets/galeria/taurina-01.jpg",
+              "https://jcuberophotography.com/assets/galeria/equina-01.jpg",
+              "https://jcuberophotography.com/assets/galeria/gastronomia-01.jpg",
+              "https://jcuberophotography.com/assets/galeria/deporte-01.jpg",
+              "https://jcuberophotography.com/assets/galeria/eventos-01.jpg"
+            ],
+            "logo": "https://jcuberophotography.com/assets/logo.png",
+            "founder": {
+              "@type": "Person",
+              "name": "José Cubero Castro"
+            },
+            "telephone": "+50688311059",
+            "email": "jcuberophotography@gmail.com",
+            "priceRange": "₡70.000 - ₡120.000+",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "San Rafael de Guatuso",
+              "addressRegion": "Alajuela",
+              "addressCountry": "CR"
+            },
+            "areaServed": [
+              { "@type": "AdministrativeArea", "name": "Guatuso" },
+              { "@type": "AdministrativeArea", "name": "Upala" },
+              { "@type": "AdministrativeArea", "name": "San Carlos" },
+              { "@type": "AdministrativeArea", "name": "Alajuela" },
+              { "@type": "AdministrativeArea", "name": "Guanacaste" },
+              { "@type": "Country", "name": "Costa Rica" }
+            ],
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "07:00",
+                "closes": "19:00"
+              }
+            ],
+            "sameAs": [
+              "https://www.instagram.com/jcubero_photography/",
+              "https://www.youtube.com/@JCuberoPhotography",
+              "https://www.tiktok.com/@jcubero_photography",
+              "https://www.facebook.com/people/JCubero-Photography/61557411845272/",
+              "https://futsports506.cr/team/jose-cubero-castro/"
+            ],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Servicios de fotografía y video",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Fotografía de Bodas",
+                    "areaServed": "Costa Rica"
+                  },
+                  "priceSpecification": {
+                    "@type": "PriceSpecification",
+                    "minPrice": 120000,
+                    "priceCurrency": "CRC"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Fotografía de 15 Años",
+                    "areaServed": "Costa Rica"
+                  },
+                  "priceSpecification": {
+                    "@type": "PriceSpecification",
+                    "minPrice": 120000,
+                    "priceCurrency": "CRC"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Fotografía Equina",
+                    "areaServed": "Costa Rica"
+                  },
+                  "priceSpecification": {
+                    "@type": "PriceSpecification",
+                    "minPrice": 80000,
+                    "priceCurrency": "CRC"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Fotografía Taurina",
+                    "areaServed": "Costa Rica"
+                  },
+                  "priceSpecification": {
+                    "@type": "PriceSpecification",
+                    "minPrice": 70000,
+                    "priceCurrency": "CRC"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Publicidad, Gastronomía, Video y Redes",
+                    "areaServed": "Costa Rica"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Deportes, Eventos y Turismo",
+                    "areaServed": "Costa Rica"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://jcuberophotography.com/#website",
+            "url": "https://jcuberophotography.com/",
+            "name": "JCubero Photography",
+            "inLanguage": "es-CR",
+            "publisher": {
+              "@id": "https://jcuberophotography.com/#business"
+            }
+          }
         ]
       }
     </script>
@@ -92,7 +240,7 @@
       <!-- ================= HERO ================= -->
       <section class="hero" id="inicio">
         <div class="hero-media">
-          <img src="assets/galeria/hero.jpg" alt="Pareja de recién casados abrazados durante su primer baile bajo luces ambientales" />
+          <img src="assets/galeria/hero.jpg" alt="Pareja de recién casados abrazados durante su primer baile bajo luces ambientales" fetchpriority="high" decoding="async" />
         </div>
         <div class="hero-scrim" aria-hidden="true"></div>
 
@@ -152,7 +300,7 @@
 
           <div class="gallery-grid" id="gallery-grid">
             <article class="gallery-item span-2 reveal" data-category="bodas" data-featured="true" data-label="Boda" data-title="Primer baile — Momento íntimo" tabindex="0">
-              <img src="assets/galeria/hero.jpg" alt="Pareja de recién casados abrazados durante su primer baile bajo luces ambientales" style="object-position: center 26%;" loading="lazy" />
+              <img src="assets/galeria/hero.jpg" alt="Pareja de recién casados abrazados durante su primer baile bajo luces ambientales" style="object-position: center 26%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Boda</span>
                 <span class="gallery-title">Primer baile — Momento íntimo</span>
@@ -160,7 +308,7 @@
             </article>
 
             <article class="gallery-item reveal" data-category="taurina" data-featured="true" data-label="Taurino" data-title="Acción en redondel — Noche de montas" tabindex="0">
-              <img src="assets/galeria/taurina-01.jpg" alt="Jinete sosteniendo monta sobre toro en pleno salto bajo reflectores" style="object-position: center 42%;" loading="lazy" />
+              <img src="assets/galeria/taurina-01.jpg" alt="Jinete sosteniendo monta sobre toro en pleno salto bajo reflectores" style="object-position: center 42%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Taurino</span>
                 <span class="gallery-title">Acción en redondel — Noche de montas</span>
@@ -168,7 +316,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="taurina" data-label="Taurino" data-title="Entrada con fuego — Espectáculo nocturno" tabindex="0">
-              <img src="assets/galeria/taurina-02.jpg" alt="Siluetas de vaqueros y montadores detrás de una línea de fuego en redondel nocturno" style="object-position: center 50%;" loading="lazy" />
+              <img src="assets/galeria/taurina-02.jpg" alt="Siluetas de vaqueros y montadores detrás de una línea de fuego en redondel nocturno" style="object-position: center 50%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Taurino</span>
                 <span class="gallery-title">Entrada con fuego — Espectáculo nocturno</span>
@@ -176,7 +324,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="taurina" data-label="Taurino" data-title="Torero y capote — Frente al toro" tabindex="0">
-              <img src="assets/galeria/taurina-03.jpg" alt="Torero improvisado con capote rojo frente a toro oscuro en la arena" style="object-position: center 45%;" loading="lazy" />
+              <img src="assets/galeria/taurina-03.jpg" alt="Torero improvisado con capote rojo frente a toro oscuro en la arena" style="object-position: center 45%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Taurino</span>
                 <span class="gallery-title">Torero y capote — Frente al toro</span>
@@ -184,7 +332,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="taurina" data-label="Taurino" data-title="Salida explosiva desde el cajón" tabindex="0">
-              <img src="assets/galeria/taurina-04.jpg" alt="Salida de monta taurina con el toro elevándose frente al cajón de madera" style="object-position: center 40%;" loading="lazy" />
+              <img src="assets/galeria/taurina-04.jpg" alt="Salida de monta taurina con el toro elevándose frente al cajón de madera" style="object-position: center 40%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Taurino</span>
                 <span class="gallery-title">Salida explosiva desde el cajón</span>
@@ -192,7 +340,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="taurina" data-label="Taurino" data-title="Fuerza y adrenalina en la arena" tabindex="0">
-              <img src="assets/galeria/taurina-05.jpg" alt="Monta nocturna con toro levantando polvo dentro del redondel" style="object-position: center 45%;" loading="lazy" />
+              <img src="assets/galeria/taurina-05.jpg" alt="Monta nocturna con toro levantando polvo dentro del redondel" style="object-position: center 45%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Taurino</span>
                 <span class="gallery-title">Fuerza y adrenalina en la arena</span>
@@ -200,7 +348,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="taurina" data-label="Taurino" data-title="Previo al espectáculo — Fuego y humo" tabindex="0">
-              <img src="assets/galeria/taurina-06.jpg" alt="Vaquero caminando entre llamas y humo durante la presentación del espectáculo taurino" style="object-position: center 45%;" loading="lazy" />
+              <img src="assets/galeria/taurina-06.jpg" alt="Vaquero caminando entre llamas y humo durante la presentación del espectáculo taurino" style="object-position: center 45%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Taurino</span>
                 <span class="gallery-title">Previo al espectáculo — Fuego y humo</span>
@@ -208,7 +356,7 @@
             </article>
 
             <article class="gallery-item reveal" data-category="bodas" data-featured="true" data-label="Boda" data-title="El baile de recién casados" tabindex="0">
-              <img src="assets/galeria/boda-01.jpg" alt="Novio inclinando a la novia durante el primer baile de bodas" style="object-position: center 32%;" loading="lazy" />
+              <img src="assets/galeria/boda-01.jpg" alt="Novio inclinando a la novia durante el primer baile de bodas" style="object-position: center 32%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Boda</span>
                 <span class="gallery-title">El baile de recién casados</span>
@@ -216,7 +364,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="bodas" data-label="Boda" data-title="Salida entre arroz y luz dorada" tabindex="0">
-              <img src="assets/galeria/boda-02.jpg" alt="Recién casados saliendo de la iglesia entre arroz y aplausos a contraluz" style="object-position: center 38%;" loading="lazy" />
+              <img src="assets/galeria/boda-02.jpg" alt="Recién casados saliendo de la iglesia entre arroz y aplausos a contraluz" style="object-position: center 38%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Boda</span>
                 <span class="gallery-title">Salida entre arroz y luz dorada</span>
@@ -224,7 +372,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="bodas" data-label="Boda" data-title="Detalles con memoria y significado" tabindex="0">
-              <img src="assets/galeria/boda-03.jpg" alt="Detalle editorial de camafeo conmemorativo en la solapa del traje del novio" style="object-position: center 48%;" loading="lazy" />
+              <img src="assets/galeria/boda-03.jpg" alt="Detalle editorial de camafeo conmemorativo en la solapa del traje del novio" style="object-position: center 48%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Boda</span>
                 <span class="gallery-title">Detalles con memoria y significado</span>
@@ -232,7 +380,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="bodas" data-label="Boda" data-title="Anillos, manos y nueva vida" tabindex="0">
-              <img src="assets/galeria/boda-04.jpg" alt="Manos de los recién casados con anillos sosteniendo el pie de su bebé" style="object-position: center 50%;" loading="lazy" />
+              <img src="assets/galeria/boda-04.jpg" alt="Manos de los recién casados con anillos sosteniendo el pie de su bebé" style="object-position: center 50%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Boda</span>
                 <span class="gallery-title">Anillos, manos y nueva vida</span>
@@ -240,7 +388,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="bodas" data-label="Boda" data-title="Preparación de la novia" tabindex="0">
-              <img src="assets/galeria/boda-05.jpg" alt="Maquillaje de la novia durante los preparativos previos a la ceremonia" style="object-position: center 30%;" loading="lazy" />
+              <img src="assets/galeria/boda-05.jpg" alt="Maquillaje de la novia durante los preparativos previos a la ceremonia" style="object-position: center 30%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Boda</span>
                 <span class="gallery-title">Preparación de la novia</span>
@@ -248,7 +396,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="bodas" data-label="Boda" data-title="Emoción y abrazo en el altar" tabindex="0">
-              <img src="assets/galeria/boda-06.jpg" alt="Abrazo emotivo del novio junto a su familia en el altar durante la boda" style="object-position: center 35%;" loading="lazy" />
+              <img src="assets/galeria/boda-06.jpg" alt="Abrazo emotivo del novio junto a su familia en el altar durante la boda" style="object-position: center 35%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Boda</span>
                 <span class="gallery-title">Emoción y abrazo en el altar</span>
@@ -256,7 +404,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="bodas" data-label="Boda" data-title="Recién casados — Sonrisa y anillos" tabindex="0">
-              <img src="assets/galeria/boda-07.jpg" alt="Pareja de recién casados sonriendo y mostrando sus anillos en la iglesia" style="object-position: center 30%;" loading="lazy" />
+              <img src="assets/galeria/boda-07.jpg" alt="Pareja de recién casados sonriendo y mostrando sus anillos en la iglesia" style="object-position: center 30%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Boda</span>
                 <span class="gallery-title">Recién casados — Sonrisa y anillos</span>
@@ -264,7 +412,7 @@
             </article>
 
             <article class="gallery-item reveal" data-category="quince" data-featured="true" data-label="15 Años" data-title="Sesión de 15 años — Estilo campero" tabindex="0">
-              <img src="assets/galeria/15anos-01.jpg" alt="Quinceañera con vestido dorado y sombrero en escalera de madera rodeada de vegetación" style="object-position: center 22%;" loading="lazy" />
+              <img src="assets/galeria/15anos-01.jpg" alt="Quinceañera con vestido dorado y sombrero en escalera de madera rodeada de vegetación" style="object-position: center 22%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">15 Años</span>
                 <span class="gallery-title">Sesión de 15 años — Estilo campero</span>
@@ -272,7 +420,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="quince" data-label="15 Años" data-title="Primer baile con chispas frías" tabindex="0">
-              <img src="assets/galeria/15anos-02.jpg" alt="Baile principal de 15 años sobre pista iluminada con chispas frías" style="object-position: center 30%;" loading="lazy" />
+              <img src="assets/galeria/15anos-02.jpg" alt="Baile principal de 15 años sobre pista iluminada con chispas frías" style="object-position: center 30%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">15 Años</span>
                 <span class="gallery-title">Primer baile con chispas frías</span>
@@ -280,7 +428,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="quince" data-label="15 Años" data-title="Ceremonia religiosa — Vestido esmeralda" tabindex="0">
-              <img src="assets/galeria/15anos-03.jpg" alt="Quinceañera en vestido verde esmeralda frente al altar en ceremonia religiosa" style="object-position: center 45%;" loading="lazy" />
+              <img src="assets/galeria/15anos-03.jpg" alt="Quinceañera en vestido verde esmeralda frente al altar en ceremonia religiosa" style="object-position: center 45%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">15 Años</span>
                 <span class="gallery-title">Ceremonia religiosa — Vestido esmeralda</span>
@@ -288,7 +436,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="quince" data-label="15 Años" data-title="Retrato de gala — Rojo y dorado" tabindex="0">
-              <img src="assets/galeria/15anos-04.jpg" alt="Quinceañera con vestido rojo y detalles dorados sentada en trono blanco" style="object-position: center 22%;" loading="lazy" />
+              <img src="assets/galeria/15anos-04.jpg" alt="Quinceañera con vestido rojo y detalles dorados sentada en trono blanco" style="object-position: center 22%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">15 Años</span>
                 <span class="gallery-title">Retrato de gala — Rojo y dorado</span>
@@ -296,7 +444,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="quince" data-label="15 Años" data-title="Retrato ecuestre — Sesión exterior" tabindex="0">
-              <img src="assets/galeria/15anos-05.jpg" alt="Quinceañera con sombrero y vestido dorado acariciando un caballo en exterior" style="object-position: center 22%;" loading="lazy" />
+              <img src="assets/galeria/15anos-05.jpg" alt="Quinceañera con sombrero y vestido dorado acariciando un caballo en exterior" style="object-position: center 22%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">15 Años</span>
                 <span class="gallery-title">Retrato ecuestre — Sesión exterior</span>
@@ -304,7 +452,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="quince" data-label="15 Años" data-title="Sonrisa y detalles — Retrato editorial" tabindex="0">
-              <img src="assets/galeria/15anos-06.jpg" alt="Retrato de quinceañera sonriendo con sombrero y vestido dorado junto a escalera de madera" style="object-position: center 18%;" loading="lazy" />
+              <img src="assets/galeria/15anos-06.jpg" alt="Retrato de quinceañera sonriendo con sombrero y vestido dorado junto a escalera de madera" style="object-position: center 18%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">15 Años</span>
                 <span class="gallery-title">Sonrisa y detalles — Retrato editorial</span>
@@ -312,7 +460,7 @@
             </article>
 
             <article class="gallery-item reveal" data-category="equina" data-featured="true" data-label="Equino" data-title="Cabalgata y retrato ecuestre" tabindex="0">
-              <img src="assets/galeria/equina-01.jpg" alt="Caballista con sombrero sobre caballo oscuro en zona rural de Costa Rica" style="object-position: center 24%;" loading="lazy" />
+              <img src="assets/galeria/equina-01.jpg" alt="Caballista con sombrero sobre caballo oscuro en zona rural de Costa Rica" style="object-position: center 24%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Equino</span>
                 <span class="gallery-title">Cabalgata y retrato ecuestre</span>
@@ -320,7 +468,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="equina" data-label="Equino" data-title="Elegancia ecuestre en ruta" tabindex="0">
-              <img src="assets/galeria/equina-02.jpg" alt="Perfil de caballo negro con jinete durante cabalgata en el campo" style="object-position: center 26%;" loading="lazy" />
+              <img src="assets/galeria/equina-02.jpg" alt="Perfil de caballo negro con jinete durante cabalgata en el campo" style="object-position: center 26%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Equino</span>
                 <span class="gallery-title">Elegancia ecuestre en ruta</span>
@@ -328,7 +476,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="equina" data-label="Equino" data-title="Encuentro de caballistas" tabindex="0">
-              <img src="assets/galeria/equina-03.jpg" alt="Grupo de caballistas alineados en ruta durante cabalgata tradicional" style="object-position: center 42%;" loading="lazy" />
+              <img src="assets/galeria/equina-03.jpg" alt="Grupo de caballistas alineados en ruta durante cabalgata tradicional" style="object-position: center 42%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Equino</span>
                 <span class="gallery-title">Encuentro de caballistas</span>
@@ -336,7 +484,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="equina" data-label="Equino" data-title="Alegría y hermandad a caballo" tabindex="0">
-              <img src="assets/galeria/equina-04.jpg" alt="Dos caballistas abrazados sonriendo sobre caballos tordos en cabalgata" style="object-position: center 28%;" loading="lazy" />
+              <img src="assets/galeria/equina-04.jpg" alt="Dos caballistas abrazados sonriendo sobre caballos tordos en cabalgata" style="object-position: center 28%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Equino</span>
                 <span class="gallery-title">Alegría y hermandad a caballo</span>
@@ -344,7 +492,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="equina" data-label="Equino" data-title="Tradición en familia" tabindex="0">
-              <img src="assets/galeria/equina-05.jpg" alt="Familia montada a caballo rodeada de vegetación verde" style="object-position: center 28%;" loading="lazy" />
+              <img src="assets/galeria/equina-05.jpg" alt="Familia montada a caballo rodeada de vegetación verde" style="object-position: center 28%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Equino</span>
                 <span class="gallery-title">Tradición en familia</span>
@@ -352,7 +500,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="equina" data-label="Equino" data-title="Sonrisa y tradición en la cabalgata" tabindex="0">
-              <img src="assets/galeria/equina-06.jpg" alt="Amazona sonriendo sobre caballo blanco durante cabalgata" style="object-position: center 22%;" loading="lazy" />
+              <img src="assets/galeria/equina-06.jpg" alt="Amazona sonriendo sobre caballo blanco durante cabalgata" style="object-position: center 22%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Equino</span>
                 <span class="gallery-title">Sonrisa y tradición en la cabalgata</span>
@@ -360,7 +508,7 @@
             </article>
 
             <article class="gallery-item reveal" data-category="deporte" data-featured="true" data-label="Deportes" data-title="Cruce de río — Rally extremo" tabindex="0">
-              <img src="assets/galeria/deporte-01.jpg" alt="Cuadraciclo cruzando río a toda velocidad levantando gran salpicadura de agua" style="object-position: center 48%;" loading="lazy" />
+              <img src="assets/galeria/deporte-01.jpg" alt="Cuadraciclo cruzando río a toda velocidad levantando gran salpicadura de agua" style="object-position: center 48%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Deportes</span>
                 <span class="gallery-title">Cruce de río — Rally extremo</span>
@@ -368,7 +516,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="deporte" data-label="Deportes" data-title="Ciclismo de montaña en ruta" tabindex="0">
-              <img src="assets/galeria/deporte-02.jpg" alt="Ciclista de montaña rodando por carretera rodeada de bosque tropical" style="object-position: center 42%;" loading="lazy" />
+              <img src="assets/galeria/deporte-02.jpg" alt="Ciclista de montaña rodando por carretera rodeada de bosque tropical" style="object-position: center 42%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Deportes</span>
                 <span class="gallery-title">Ciclismo de montaña en ruta</span>
@@ -376,7 +524,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="deporte" data-label="Deportes" data-title="Fútbol formativo — Retrato de equipo" tabindex="0">
-              <img src="assets/galeria/deporte-03.jpg" alt="Equipo juvenil de fútbol posando junto al balón sobre cancha de césped" style="object-position: center 42%;" loading="lazy" />
+              <img src="assets/galeria/deporte-03.jpg" alt="Equipo juvenil de fútbol posando junto al balón sobre cancha de césped" style="object-position: center 42%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Deportes</span>
                 <span class="gallery-title">Fútbol formativo — Retrato de equipo</span>
@@ -384,7 +532,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="deporte" data-label="Deportes" data-title="Caravana off-road en río" tabindex="0">
-              <img src="assets/galeria/deporte-04.jpg" alt="Caravana de cuadraciclos atravesando río durante rally en Costa Rica" style="object-position: center 42%;" loading="lazy" />
+              <img src="assets/galeria/deporte-04.jpg" alt="Caravana de cuadraciclos atravesando río durante rally en Costa Rica" style="object-position: center 42%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Deportes</span>
                 <span class="gallery-title">Caravana off-road en río</span>
@@ -392,7 +540,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="deporte" data-label="Deportes" data-title="Salida oficial — Reto MTB" tabindex="0">
-              <img src="assets/galeria/deporte-05.jpg" alt="Pelotón de ciclistas de montaña listos bajo el arco de salida" style="object-position: center 48%;" loading="lazy" />
+              <img src="assets/galeria/deporte-05.jpg" alt="Pelotón de ciclistas de montaña listos bajo el arco de salida" style="object-position: center 48%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Deportes</span>
                 <span class="gallery-title">Salida oficial — Reto MTB</span>
@@ -400,7 +548,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="deporte" data-label="Deportes" data-title="Dirección y táctica en cancha" tabindex="0">
-              <img src="assets/galeria/deporte-06.jpg" alt="Entrenador dando indicaciones tácticas a jugadores jóvenes al borde de la cancha" style="object-position: center 30%;" loading="lazy" />
+              <img src="assets/galeria/deporte-06.jpg" alt="Entrenador dando indicaciones tácticas a jugadores jóvenes al borde de la cancha" style="object-position: center 30%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Deportes</span>
                 <span class="gallery-title">Dirección y táctica en cancha</span>
@@ -408,7 +556,7 @@
             </article>
 
             <article class="gallery-item reveal" data-category="eventos" data-featured="true" data-label="Eventos" data-title="Concierto en vivo — Escenario y público" tabindex="0">
-              <img src="assets/galeria/eventos-01.jpg" alt="Vista desde atrás de la banda en tarima iluminada frente a multitud en concierto nocturno" style="object-position: center 48%;" loading="lazy" />
+              <img src="assets/galeria/eventos-01.jpg" alt="Vista desde atrás de la banda en tarima iluminada frente a multitud en concierto nocturno" style="object-position: center 48%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Eventos</span>
                 <span class="gallery-title">Concierto en vivo — Escenario y público</span>
@@ -416,7 +564,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="eventos" data-label="Eventos" data-title="Competencia nocturna — Velocidad en arena" tabindex="0">
-              <img src="assets/galeria/eventos-02.jpg" alt="Jinete en carrera de barriles girando a gran velocidad bajo reflectores nocturnos" style="object-position: center 38%;" loading="lazy" />
+              <img src="assets/galeria/eventos-02.jpg" alt="Jinete en carrera de barriles girando a gran velocidad bajo reflectores nocturnos" style="object-position: center 38%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Eventos</span>
                 <span class="gallery-title">Competencia nocturna — Velocidad en arena</span>
@@ -424,7 +572,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="eventos" data-label="Eventos" data-title="Arena y rodeo — Cobertura oficial" tabindex="0">
-              <img src="assets/galeria/eventos-03.jpg" alt="Amazona en camisa negra y dorada montada frente a graderías llenas durante evento de rodeo" style="object-position: center 26%;" loading="lazy" />
+              <img src="assets/galeria/eventos-03.jpg" alt="Amazona en camisa negra y dorada montada frente a graderías llenas durante evento de rodeo" style="object-position: center 26%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Eventos</span>
                 <span class="gallery-title">Arena y rodeo — Cobertura oficial</span>
@@ -432,7 +580,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="eventos" data-label="Eventos" data-title="Música en vivo frente al público" tabindex="0">
-              <img src="assets/galeria/eventos-04.jpg" alt="Guitarrista tocando en escenario nocturno con el público iluminado al fondo" style="object-position: center 35%;" loading="lazy" />
+              <img src="assets/galeria/eventos-04.jpg" alt="Guitarrista tocando en escenario nocturno con el público iluminado al fondo" style="object-position: center 35%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Eventos</span>
                 <span class="gallery-title">Música en vivo frente al público</span>
@@ -440,7 +588,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="eventos" data-label="Eventos" data-title="Retrato de artista en tarima" tabindex="0">
-              <img src="assets/galeria/eventos-05.jpg" alt="Cantante con sombrero vaquero interpretando en vivo sobre fondo negro" style="object-position: center 22%;" loading="lazy" />
+              <img src="assets/galeria/eventos-05.jpg" alt="Cantante con sombrero vaquero interpretando en vivo sobre fondo negro" style="object-position: center 22%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Eventos</span>
                 <span class="gallery-title">Retrato de artista en tarima</span>
@@ -448,7 +596,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="eventos" data-label="Eventos" data-title="Energía en concierto — Contraluz" tabindex="0">
-              <img src="assets/galeria/eventos-06.jpg" alt="Cantante a contraluz con brazo levantado bajo reflector dorado en concierto" style="object-position: center 28%;" loading="lazy" />
+              <img src="assets/galeria/eventos-06.jpg" alt="Cantante a contraluz con brazo levantado bajo reflector dorado en concierto" style="object-position: center 28%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Eventos</span>
                 <span class="gallery-title">Energía en concierto — Contraluz</span>
@@ -456,7 +604,7 @@
             </article>
 
             <article class="gallery-item reveal" data-category="gastronomia" data-featured="true" data-label="Gastronomía" data-title="Chifrijo artesanal — Editorial" tabindex="0">
-              <img src="assets/galeria/gastronomia-01.jpg" alt="Chifrijo costarricense servido con aguacate y nachos sobre mantel verde oscuro y madera" style="object-position: center 45%;" loading="lazy" />
+              <img src="assets/galeria/gastronomia-01.jpg" alt="Chifrijo costarricense servido con aguacate y nachos sobre mantel verde oscuro y madera" style="object-position: center 45%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Gastronomía</span>
                 <span class="gallery-title">Chifrijo artesanal — Editorial</span>
@@ -464,7 +612,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="gastronomia" data-label="Gastronomía" data-title="Textura y color — Detalle gastronómico" tabindex="0">
-              <img src="assets/galeria/gastronomia-02.jpg" alt="Acercamiento de chifrijo crujiente con pico de gallo fresco y aguacate" style="object-position: center 50%;" loading="lazy" />
+              <img src="assets/galeria/gastronomia-02.jpg" alt="Acercamiento de chifrijo crujiente con pico de gallo fresco y aguacate" style="object-position: center 50%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Gastronomía</span>
                 <span class="gallery-title">Textura y color — Detalle gastronómico</span>
@@ -472,7 +620,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="gastronomia" data-label="Gastronomía" data-title="Corte en salsa y vino tinto" tabindex="0">
-              <img src="assets/galeria/gastronomia-03.jpg" alt="Corte de carne envuelto en tocineta con papas gajo y copa de vino tinto frente a cava de madera" style="object-position: center 52%;" loading="lazy" />
+              <img src="assets/galeria/gastronomia-03.jpg" alt="Corte de carne envuelto en tocineta con papas gajo y copa de vino tinto frente a cava de madera" style="object-position: center 52%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Gastronomía</span>
                 <span class="gallery-title">Corte en salsa y vino tinto</span>
@@ -480,7 +628,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="gastronomia" data-label="Gastronomía" data-title="Emplatado gourmet en primer plano" tabindex="0">
-              <img src="assets/galeria/gastronomia-04.jpg" alt="Primer plano de corte gourmet con papas doradas, salsa y vegetales asados" style="object-position: center 52%;" loading="lazy" />
+              <img src="assets/galeria/gastronomia-04.jpg" alt="Primer plano de corte gourmet con papas doradas, salsa y vegetales asados" style="object-position: center 52%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Gastronomía</span>
                 <span class="gallery-title">Emplatado gourmet en primer plano</span>
@@ -488,7 +636,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="gastronomia" data-label="Gastronomía" data-title="Pasta de mariscos y copa en cava" tabindex="0">
-              <img src="assets/galeria/gastronomia-05.jpg" alt="Pasta de mariscos con copa de vino blanco frente a bodega de botellas en madera" style="object-position: center 62%;" loading="lazy" />
+              <img src="assets/galeria/gastronomia-05.jpg" alt="Pasta de mariscos con copa de vino blanco frente a bodega de botellas en madera" style="object-position: center 62%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Gastronomía</span>
                 <span class="gallery-title">Pasta de mariscos y copa en cava</span>
@@ -496,7 +644,7 @@
             </article>
 
             <article class="gallery-item reveal is-hidden" data-category="gastronomia" data-label="Gastronomía" data-title="Vista cenital — Alta mesa" tabindex="0">
-              <img src="assets/galeria/gastronomia-06.jpg" alt="Fotografía cenital de pasta de mariscos con copa de vino blanco y cubiertos sobre mantel rojo" style="object-position: center 48%;" loading="lazy" />
+              <img src="assets/galeria/gastronomia-06.jpg" alt="Fotografía cenital de pasta de mariscos con copa de vino blanco y cubiertos sobre mantel rojo" style="object-position: center 48%;" loading="lazy" decoding="async" />
               <div class="gallery-caption">
                 <span class="gallery-cat">Gastronomía</span>
                 <span class="gallery-title">Vista cenital — Alta mesa</span>
