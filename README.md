@@ -11,9 +11,9 @@ Las imágenes actuales en `assets/galeria/` son fotografías editoriales de mues
 - `15anos-01.jpg` — 15 Años
 - `equina-01.jpg` — Fotografía Equina
 - `taurina-01.jpg` — Fotografía Taurina
-- `deporte-01.jpg` — Deporte
-- `expos-01.jpg` — Expos y Conciertos
-- `publicidad-01.jpg` — Publicidad y Gastronomía
+- `deporte-01.jpg` — Deportes
+- `eventos-01.jpg` — Eventos (conciertos, eventos privados, etc.)
+- `publicidad-01.jpg` — Gastronomía y Publicidad
 - `sobre-mi.jpg` — Foto vertical de José Cubero Castro
 - `camara-estudio.jpg` — Foto de cierre / contacto
 
