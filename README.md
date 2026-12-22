@@ -13,7 +13,7 @@ Las imágenes actuales en `assets/galeria/` son fotografías editoriales de mues
 - `taurina-01.jpg` … `taurina-06.jpg` — Fotografía Taurina (fotos reales optimizadas)
 - `deporte-01.jpg` — Deportes
 - `eventos-01.jpg` — Eventos (conciertos, eventos privados, etc.)
-- `publicidad-01.jpg` — Gastronomía y Publicidad
+- `gastronomia-01.jpg` … `gastronomia-06.jpg` — Gastronomía (fotos reales optimizadas)
 - `sobre-mi.jpg` — Foto vertical de José Cubero Castro
 - `camara-estudio.jpg` — Foto de cierre / contacto
 
