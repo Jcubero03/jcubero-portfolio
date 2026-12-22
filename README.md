@@ -6,8 +6,8 @@ Sitio web de portafolio minimalista (negro obsidiana + dorado) para **JCubero Ph
 
 Las imágenes actuales en `assets/galeria/` son fotografías editoriales de muestra para que puedas visualizar y aprobar el diseño de inmediato. Para cambiarlas por tu trabajo real, reemplaza los archivos conservando el mismo nombre (o avísame en el chat y yo las optimizo y subo):
 
-- `hero.jpg` — Portada principal (`16:9`)
-- `boda-01.jpg` — Bodas
+- `hero.jpg` — Portada principal / Boda (foto real optimizada)
+- `boda-01.jpg` … `boda-07.jpg` — Bodas (fotos reales optimizadas)
 - `15anos-01.jpg` … `15anos-06.jpg` — 15 Años (fotos reales optimizadas)
 - `equina-01.jpg` — Fotografía Equina
 - `taurina-01.jpg` … `taurina-06.jpg` — Fotografía Taurina (fotos reales optimizadas)
