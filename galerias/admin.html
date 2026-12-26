@@ -254,13 +254,18 @@
       </div>
 
       <div class="admin-card">
-        <h2>Resumen de configuración actual</h2>
-        <p class="admin-card-sub">Puedes pegar este valor en <code>APPS_SCRIPT_URL</code> dentro de <code>galerias/config.js</code>.</p>
-        <div class="code-preview" id="cfgSnippet">APPS_SCRIPT_URL: ""</div>
-        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+        <h2>Copiar código original para Google Apps Script</h2>
+        <p class="admin-card-sub">Este botón copia el archivo exacto <strong>sin que el traductor del navegador lo modifique</strong>. Úsalo si te aparecen líneas rojas o "No hay funciones" en Apps Script.</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+          <button type="button" class="btn btn-gold" id="btnCopyCodeGs">Copiar Code.gs original</button>
           <a href="google-apps-script/Code.gs" target="_blank" class="btn btn-outline btn-sm">Abrir Code.gs</a>
           <a href="INSTALACION.md" target="_blank" class="btn btn-outline btn-sm">Ver guía INSTALACION.md</a>
         </div>
+        <p id="copyCodeStatus" style="font-size:0.84rem; color:var(--text-muted); margin-bottom:18px;"></p>
+
+        <h3 style="font-family:var(--font-serif); font-size:1.05rem; font-weight:500; margin-bottom:6px;">Resumen de configuración actual</h3>
+        <p class="admin-card-sub" style="margin-bottom:10px;">Puedes pegar este valor en <code>APPS_SCRIPT_URL</code> dentro de <code>galerias/config.js</code>.</p>
+        <div class="code-preview notranslate" translate="no" id="cfgSnippet">APPS_SCRIPT_URL: ""</div>
       </div>
     </section>
   </main>

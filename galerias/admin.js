@@ -602,6 +602,29 @@
     location.reload();
   });
 
+  const btnCopyCode = $('btnCopyCodeGs');
+  if (btnCopyCode) {
+    btnCopyCode.addEventListener('click', async () => {
+      const status = $('copyCodeStatus');
+      btnCopyCode.disabled = true;
+      try {
+        const res = await fetch(`google-apps-script/Code.gs?v=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const rawCode = await res.text();
+        await navigator.clipboard.writeText(rawCode);
+        status.style.color = 'var(--ok)';
+        status.textContent = '✓ Código original copiado al portapapeles (sin traducir). Ahora ve a Apps Script, borra todo y presiona Pegar.';
+        toast('Code.gs original copiado ✓');
+      } catch (err) {
+        console.error(err);
+        status.style.color = '#f4978f';
+        status.textContent = 'No se pudo copiar automáticamente. Toca "Abrir Code.gs", selecciona todo y copia en modo original.';
+      } finally {
+        btnCopyCode.disabled = false;
+      }
+    });
+  }
+
   // WhatsApp modal
   $('waModalClose').addEventListener('click', () => { $('waModal').hidden = true; });
   $('btnCopyWaMsg').addEventListener('click', () => {
