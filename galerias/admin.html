@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Panel Admin — Galerías | JCubero Photography</title>
+  <meta name="theme-color" content="#070709" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="galerias.css" />
+</head>
+<body class="admin-body">
+
+  <!-- Top Bar -->
+  <header class="gal-header is-solid">
+    <div class="container gal-header-inner">
+      <a href="index.html" class="brand-link">
+        <img src="../assets/logo.png" alt="Logo JCubero Photography" />
+        <span>JCubero · Galerías</span>
+      </a>
+      <div class="header-actions">
+        <span id="connPill" class="status-pill is-demo">Modo Demo Local</span>
+        <a href="index.html?g=demo" class="btn btn-outline btn-sm" target="_blank" rel="noopener">Ver demo</a>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnLogout" hidden>Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Login Gate (solo cuando Apps Script está conectado) -->
+  <section id="adminLoginScreen" class="gate-screen" hidden>
+    <div class="gate-card">
+      <img src="../assets/logo.png" alt="JCubero Photography" class="gate-logo" />
+      <p class="gate-eyebrow">Acceso privado</p>
+      <h1>Panel Administrador</h1>
+      <p class="gate-text">Ingresa la clave que configuraste en Google Apps Script (`ADMIN_KEY`) para administrar las galerías de tus clientes.</p>
+      <form id="adminLoginForm" class="pin-form" style="max-width:340px;">
+        <label for="adminKeyInput" class="sr-only">Clave de administrador</label>
+        <input id="adminKeyInput" class="input" type="password" placeholder="Tu clave privada" autocomplete="current-password" required />
+        <div id="adminLoginError" class="pin-error" role="alert"></div>
+        <button type="submit" class="btn btn-gold" id="adminLoginBtn">Entrar al panel</button>
+      </form>
+      <button type="button" class="btn btn-ghost btn-sm" id="btnGoConfigFromLogin">Cambiar URL de Google Apps Script</button>
+    </div>
+  </section>
+
+  <!-- Admin Workspace -->
+  <main id="adminApp" class="container admin-shell">
+    <div class="admin-topbar">
+      <div>
+        <p class="hero-eyebrow" style="margin-bottom:6px;">JCubero Photography · Entregas</p>
+        <h1>Gestión de Galerías</h1>
+        <p>Sube tus carpetas a Google Drive, escoge portada y vista, y comparte un enlace elegante por WhatsApp.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-gold" id="btnNewGallery">+ Nueva galería</button>
+      </div>
+    </div>
+
+    <nav class="admin-tabs" role="tablist">
+      <button type="button" class="admin-tab is-active" data-tab="list">Mis galerías</button>
+      <button type="button" class="admin-tab" data-tab="editor">Crear / Editar</button>
+      <button type="button" class="admin-tab" data-tab="config">Conectar Google Drive</button>
+    </nav>
+
+    <!-- TAB 1: List -->
+    <section id="tabList">
+      <div id="demoNotice" class="gate-fee-box" style="max-width:none; margin-bottom:22px;" hidden>
+        <strong>Modo Demo Local activo:</strong> aún no has conectado tu Google Apps Script. Puedes probar creando galerías aquí (se guardan en este navegador) o ir a la pestaña <strong>Conectar Google Drive</strong> para activar tus carpetas reales en 5 minutos.
+      </div>
+      <div id="galleryList" class="gallery-list"></div>
+    </section>
+
+    <!-- TAB 2: Editor -->
+    <section id="tabEditor" hidden>
+      <form id="galleryForm">
+        <div class="admin-card">
+          <h2>1. Carpeta de Google Drive y portada</h2>
+          <p class="admin-card-sub">Comparte tu carpeta de Drive como <em>"Cualquier persona con el enlace (Lector)"</em> y pega el enlace aquí.</p>
+
+          <div class="form-grid">
+            <div class="field form-full">
+              <label for="fFolder">Enlace o ID de la carpeta de Google Drive *</label>
+              <div class="input-row">
+                <input id="fFolder" class="input" type="text" placeholder="https://drive.google.com/drive/folders/1AbC..." />
+                <button type="button" class="btn btn-outline" id="btnLoadDrive">Cargar fotos de Drive</button>
+              </div>
+              <small id="folderStatus">Se leerán automáticamente todas las imágenes dentro de la carpeta.</small>
+            </div>
+
+            <div class="field form-full" id="coverPickerWrap" hidden>
+              <label>Selecciona la foto de portada</label>
+              <div id="coverPicker" class="cover-picker"></div>
+            </div>
+
+            <div class="field">
+              <label for="fCoverId">ID o enlace de portada (opcional)</label>
+              <input id="fCoverId" class="input" type="text" placeholder="Se llena al tocar una foto arriba" />
+            </div>
+
+            <div class="field">
+              <label for="fCoverPos">Encuadre de portada</label>
+              <select id="fCoverPos" class="select">
+                <option value="center 22%">Arriba (ideal para retratos y cabezas)</option>
+                <option value="center center">Centro</option>
+                <option value="center 72%">Abajo</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h2>2. Información del evento</h2>
+          <p class="admin-card-sub">Así se verá el encabezado y el enlace privado de tu cliente.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="fTitle">Nombre de la galería *</label>
+              <input id="fTitle" class="input" type="text" placeholder="Ej: 15 Años · Britany" required />
+            </div>
+
+            <div class="field">
+              <label for="fSlug">Enlace corto (slug) *</label>
+              <input id="fSlug" class="input" type="text" placeholder="ej: 15-britany-2026" required />
+              <small id="slugPreview">jcuberophotography.com/galerias/?g=...</small>
+            </div>
+
+            <div class="field">
+              <label for="fCategory">Categoría</label>
+              <select id="fCategory" class="select">
+                <option value="Boda">Boda</option>
+                <option value="15 Años">15 Años</option>
+                <option value="Baby Shower">Baby Shower</option>
+                <option value="Equino">Equino</option>
+                <option value="Taurino">Taurino</option>
+                <option value="Deportes">Deportes</option>
+                <option value="Eventos">Eventos</option>
+                <option value="Gastronomía">Gastronomía</option>
+                <option value="Sesión">Sesión</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="fEventDate">Fecha del evento</label>
+              <input id="fEventDate" class="input" type="date" />
+            </div>
+
+            <div class="field form-full">
+              <label for="fSubtitle">Subtítulo o ubicación</label>
+              <input id="fSubtitle" class="input" type="text" placeholder="Ej: San Rafael de Guatuso, Alajuela" />
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h2>3. Presentación, vencimiento y políticas</h2>
+          <p class="admin-card-sub">Por defecto el vencimiento es de <strong>6 meses</strong> (reactivación posterior por <strong>₡15,000 colones</strong> por 6 meses más).</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="fDefaultView">Vista inicial para el cliente</label>
+              <select id="fDefaultView" class="select">
+                <option value="grid">Cuadrícula (Grid editorial)</option>
+                <option value="list">Lista (Tira vertical revista)</option>
+                <option value="book">Modo Libro / Álbum (Doble página)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="fPin">PIN opcional (sin registro)</label>
+              <input id="fPin" class="input" type="text" maxlength="12" placeholder="Ej: 4820 (vacío = sin PIN)" />
+              <small>Déjalo vacío para acceso directo con solo el enlace.</small>
+            </div>
+
+            <div class="field">
+              <label for="fExpiresAt">Fecha de vencimiento</label>
+              <div class="input-row">
+                <input id="fExpiresAt" class="input" type="date" required />
+                <button type="button" class="btn btn-outline btn-sm" id="btnAdd6M">+6 meses</button>
+                <button type="button" class="btn btn-outline btn-sm" id="btnAdd12M">+1 año</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fStatus">Estado</label>
+              <select id="fStatus" class="select">
+                <option value="active">Activa (visible para el cliente)</option>
+                <option value="paused">Pausada (bloqueada temporalmente)</option>
+              </select>
+            </div>
+
+            <div class="field form-full">
+              <label>Modos de vista permitidos para el cliente</label>
+              <div class="toggle-grid">
+                <label class="toggle-item"><input type="checkbox" id="vGrid" checked /> Cuadrícula</label>
+                <label class="toggle-item"><input type="checkbox" id="vList" checked /> Lista / Editorial</label>
+                <label class="toggle-item"><input type="checkbox" id="vBook" checked /> Modo Libro / Álbum</label>
+              </div>
+            </div>
+
+            <div class="field form-full">
+              <label>Permisos y políticas</label>
+              <div class="toggle-grid">
+                <label class="toggle-item"><input type="checkbox" id="fAllowDownload" checked /> Descarga por foto</label>
+                <label class="toggle-item"><input type="checkbox" id="fAllowFolder" checked /> Botón descargar álbum (Drive)</label>
+                <label class="toggle-item"><input type="checkbox" id="fAllowFavs" checked /> Selector de favoritas (❤️)</label>
+                <label class="toggle-item"><input type="checkbox" id="fRequirePolicies" checked /> Mostrar políticas al entrar</label>
+                <label class="toggle-item"><input type="checkbox" id="fWatermark" /> Marca de agua en vista previa</label>
+              </div>
+            </div>
+
+            <div class="field form-full">
+              <label for="fPoliciesText">Nota adicional de políticas (opcional)</label>
+              <textarea id="fPoliciesText" class="textarea" placeholder="Las políticas base (6 meses · reactivación ₡15,000 · uso personal · créditos @jcubero_photography) ya se incluyen automáticamente. Aquí puedes agregar notas específicas para este evento."></textarea>
+            </div>
+
+            <div class="field form-full">
+              <label for="fNotes">Notas internas (solo tú las ves)</label>
+              <input id="fNotes" class="input" type="text" placeholder="Ej: Saldo cancelado · Entrega 26 dic" />
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px; justify-content:flex-end; flex-wrap:wrap; margin-top:24px; padding-top:20px; border-top:1px solid var(--line);">
+            <button type="button" class="btn btn-ghost" id="btnCancelEdit">Cancelar</button>
+            <button type="submit" class="btn btn-gold" id="btnSaveGallery">Guardar galería</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- TAB 3: Config -->
+    <section id="tabConfig" hidden>
+      <div class="admin-card">
+        <h2>Conectar Google Apps Script ($0/mes)</h2>
+        <p class="admin-card-sub">Sigue los 5 pasos en <code>galerias/INSTALACION.md</code> para obtener tu URL terminada en <code>/exec</code> y conectar tu Google Drive real.</p>
+
+        <div class="form-grid">
+          <div class="field form-full">
+            <label for="cfgApiUrl">URL de la aplicación web de Google Apps Script</label>
+            <input id="cfgApiUrl" class="input" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+            <small>Se guarda en este navegador; para fijarla en todos tus dispositivos también pégala en <code>galerias/config.js</code>.</small>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
+          <button type="button" class="btn btn-gold" id="btnSaveConfig">Guardar y probar conexión</button>
+          <button type="button" class="btn btn-outline" id="btnClearConfig">Volver a Modo Demo Local</button>
+        </div>
+        <p id="cfgStatus" style="margin-top:14px; font-size:0.86rem; color:var(--text-muted);"></p>
+      </div>
+
+      <div class="admin-card">
+        <h2>Resumen de configuración actual</h2>
+        <p class="admin-card-sub">Puedes pegar este valor en <code>APPS_SCRIPT_URL</code> dentro de <code>galerias/config.js</code>.</p>
+        <div class="code-preview" id="cfgSnippet">APPS_SCRIPT_URL: ""</div>
+        <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="google-apps-script/Code.gs" target="_blank" class="btn btn-outline btn-sm">Abrir Code.gs</a>
+          <a href="INSTALACION.md" target="_blank" class="btn btn-outline btn-sm">Ver guía INSTALACION.md</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Mensaje WhatsApp -->
+  <div id="waModal" class="modal-backdrop" role="dialog" aria-modal="true" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Mensaje listo para WhatsApp</h2>
+        <button type="button" class="icon-btn" id="waModalClose" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="code-preview" id="waMessageBox"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="btnCopyWaMsg">Copiar mensaje</button>
+        <a id="btnOpenWaMsg" href="#" target="_blank" rel="noopener" class="btn btn-gold">Abrir en WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

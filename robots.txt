@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /galerias/
 
 Sitemap: https://jcuberophotography.com/sitemap.xml

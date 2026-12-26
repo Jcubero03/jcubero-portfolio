@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Galería de Fotos | JCubero Photography</title>
+  <meta name="description" content="Portal privado de entrega de fotografías de JCubero Photography." />
+  <meta name="theme-color" content="#070709" />
+  <link rel="icon" type="image/png" href="../assets/logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="galerias.css" />
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="gal-header" id="galHeader">
+    <div class="container gal-header-inner">
+      <a href="https://jcuberophotography.com/" class="brand-link" aria-label="JCubero Photography">
+        <img src="../assets/logo.png" alt="Logo JCubero Photography" />
+        <span>JCubero Photography</span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="btnHeaderPolicies" hidden>Políticas</button>
+        <a href="https://wa.me/50688311059?text=Hola%20Jos%C3%A9%2C%20tengo%20una%20consulta%20sobre%20mi%20galer%C3%ADa." class="btn btn-outline btn-sm" target="_blank" rel="noopener">
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Loading Screen -->
+  <main id="screenLoading" class="gate-screen">
+    <div class="gate-card">
+      <img src="../assets/logo.png" alt="JCubero Photography" class="gate-logo" />
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="gate-eyebrow">JCubero Photography</p>
+      <h2>Cargando tu galería...</h2>
+      <p class="gate-text" style="margin-bottom:0;">Un momento mientras preparamos tus fotografías.</p>
+    </div>
+  </main>
+
+  <!-- PIN Gate Screen -->
+  <section id="screenPin" class="gate-screen" hidden>
+    <img id="pinBgImg" class="gate-bg" alt="" />
+    <div class="gate-card">
+      <img src="../assets/logo.png" alt="JCubero Photography" class="gate-logo" />
+      <p class="gate-eyebrow" id="pinEyebrow">Galería Privada</p>
+      <h1 id="pinTitle">Ingresa tu código</h1>
+      <p class="gate-text">Introduce el PIN de acceso que te enviamos por WhatsApp para ver y descargar las fotografías.</p>
+
+      <form id="pinForm" class="pin-form" autocomplete="off">
+        <label for="pinInput" class="sr-only">PIN de acceso</label>
+        <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="12" placeholder="••••" required />
+        <div id="pinError" class="pin-error" role="alert"></div>
+        <button type="submit" class="btn btn-gold" id="pinSubmit">Entrar a la galería</button>
+      </form>
+
+      <div id="pinContacts" class="contact-grid"></div>
+    </div>
+  </section>
+
+  <!-- Status / Expired / Paused / Error Screen -->
+  <section id="screenStatus" class="gate-screen" hidden>
+    <img id="statusBgImg" class="gate-bg" alt="" />
+    <div class="gate-card">
+      <img src="../assets/logo.png" alt="JCubero Photography" class="gate-logo" />
+      <p class="gate-eyebrow" id="statusEyebrow">JCubero Photography</p>
+      <h1 id="statusTitle">Galería no disponible</h1>
+      <p class="gate-text" id="statusText"></p>
+
+      <div class="gate-fee-box" id="statusFeeBox" hidden>
+        <strong>Reactivación de galería:</strong> el periodo gratuito de descarga en línea es de <strong>6 meses</strong>. Si deseas volver a adquirir tus fotografías después de ese plazo, tiene un costo adicional de <strong>₡15,000 colones</strong> y permanecerán disponibles por <strong>6 meses más</strong>.
+      </div>
+
+      <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px;">
+        <a id="statusWaBtn" href="https://wa.me/50688311059" target="_blank" rel="noopener" class="btn btn-gold">
+          Solicitar por WhatsApp
+        </a>
+        <a href="https://jcuberophotography.com/" class="btn btn-outline">
+          Ver portafolio
+        </a>
+      </div>
+
+      <div id="statusContacts" class="contact-grid"></div>
+    </div>
+  </section>
+
+  <!-- Active Gallery View -->
+  <div id="galleryApp" hidden>
+    <!-- Hero Cover -->
+    <section class="gal-hero" id="galHero">
+      <img id="heroCoverImg" class="gal-hero-img" src="" alt="" />
+      <div class="container gal-hero-content">
+        <div class="hero-eyebrow" id="heroEyebrow"></div>
+        <h1 id="heroTitle">Galería</h1>
+        <p class="gal-hero-sub" id="heroSubtitle"></p>
+
+        <div class="hero-meta-row" id="heroMetaRow"></div>
+
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn-gold" id="btnStartViewing">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            Ver fotografías
+          </button>
+          <a id="btnHeroFolder" href="#" target="_blank" rel="noopener" class="btn btn-outline" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Descargar álbum completo
+          </a>
+          <button type="button" class="btn btn-outline" id="btnHeroPolicies">
+            Políticas y vigencia
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo Ribbon -->
+    <div id="demoBanner" class="demo-banner" hidden>
+      <span>Vista de demostración con fotos reales de tu portafolio.</span>
+      <a href="?g=demo-pin">Probar con PIN (1234)</a>
+      <a href="?g=demo-expirada">Probar expirada</a>
+      <a href="admin.html">Ir al Panel Admin</a>
+    </div>
+
+    <!-- Sticky Toolbar -->
+    <div class="gal-toolbar-wrap" id="galToolbarWrap">
+      <div class="container gal-toolbar">
+        <div class="toolbar-group">
+          <div class="view-switcher" role="tablist" aria-label="Modo de visualización">
+            <button type="button" class="view-btn" data-view="grid" id="btnViewGrid" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              <span>Cuadrícula</span>
+            </button>
+            <button type="button" class="view-btn" data-view="list" id="btnViewList" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/></svg>
+              <span>Lista</span>
+            </button>
+            <button type="button" class="view-btn" data-view="book" id="btnViewBook" role="tab">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+              <span>Libro</span>
+            </button>
+          </div>
+
+          <button type="button" class="filter-chip" id="btnSlideshow" title="Iniciar presentación en pantalla completa">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>Presentación</span>
+          </button>
+        </div>
+
+        <div class="toolbar-group">
+          <button type="button" class="filter-chip" id="btnFilterFavs" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span>Favoritas (<b id="favCount">0</b>)</span>
+          </button>
+          <button type="button" class="btn btn-gold btn-sm" id="btnSendFavs" hidden>
+            Enviar favoritas
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Gallery Container -->
+    <main class="gal-main" id="galMain">
+      <div class="container">
+        <div id="galleryContent"></div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="gal-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img src="../assets/logo.png" alt="JCubero Photography" />
+            <p>Fotografía profesional en Costa Rica. Cada galería permanece disponible en línea durante <strong>6 meses</strong>. Reactivación posterior por <strong>₡15,000 colones</strong> (6 meses más).</p>
+          </div>
+          <div class="footer-col">
+            <h4>Contacto directo</h4>
+            <ul>
+              <li><a href="https://wa.me/50688311059" target="_blank" rel="noopener">WhatsApp: +506 8831-1059</a></li>
+              <li><a href="mailto:jcuberophotography@gmail.com">jcuberophotography@gmail.com</a></li>
+              <li><a href="https://www.instagram.com/jcubero_photography/" target="_blank" rel="noopener">Instagram: @jcubero_photography</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Información</h4>
+            <ul>
+              <li>San Rafael de Guatuso, Alajuela, CR</li>
+              <li><a href="https://jcuberophotography.com/" target="_blank" rel="noopener">jcuberophotography.com</a></li>
+              <li><button type="button" id="btnFooterPolicies" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">Ver políticas de entrega</button></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 JCubero Photography. Todos los derechos reservados.</span>
+          <a href="admin.html">Acceso administrador</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Lightbox / Slideshow Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotografías" hidden>
+    <div class="lb-top">
+      <div class="lb-info">
+        <span class="lb-counter" id="lbCounter">1 / 1</span>
+        <span class="lb-name" id="lbName"></span>
+      </div>
+      <div class="lb-actions">
+        <button type="button" class="icon-btn" id="lbPlayBtn" title="Reproducir o pausar presentación" aria-label="Reproducir presentación">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="lbFavBtn" title="Marcar favorita" aria-label="Marcar favorita" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <a class="icon-btn" id="lbDownloadBtn" href="#" target="_blank" rel="noopener" download title="Descargar fotografía" aria-label="Descargar fotografía" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
+        <button type="button" class="icon-btn" id="lbCloseBtn" title="Cerrar (Esc)" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="lb-stage" id="lbStage">
+      <button type="button" class="lb-arrow prev" id="lbPrevBtn" aria-label="Foto anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <img id="lbImg" class="lb-img" src="" alt="" />
+      <button type="button" class="lb-arrow next" id="lbNextBtn" aria-label="Siguiente foto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+    <div class="lb-progress"><div class="lb-progress-fill" id="lbProgressFill"></div></div>
+  </div>
+
+  <!-- Policies Modal -->
+  <div id="policiesModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="policiesTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="gate-eyebrow" style="margin-bottom:4px;">JCubero Photography</p>
+          <h2 id="policiesTitle">Políticas de la galería</h2>
+        </div>
+        <button type="button" class="icon-btn" id="policiesCloseBtn" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <p class="gate-text" style="margin-bottom:10px;" id="policiesIntro">
+        Antes de ver o descargar tus fotografías, te compartimos las condiciones de entrega y vigencia:
+      </p>
+
+      <ul class="policy-list" id="policiesList"></ul>
+
+      <div id="policiesCustomBox" class="policy-custom" hidden></div>
+
+      <div id="policiesContacts" class="contact-grid"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-gold" id="policiesAcceptBtn">Acepto y ver galería</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="galerias.js"></script>
+</body>
+</html>
