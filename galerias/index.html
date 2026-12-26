@@ -44,6 +44,33 @@
     </div>
   </main>
 
+  <!-- Client Portal Landing Screen (when opened without ?g=) -->
+  <section id="screenPortal" class="gate-screen" hidden>
+    <img src="../assets/galeria/hero.jpg" class="gate-bg" alt="" />
+    <div class="gate-card">
+      <img src="../assets/logo.png" alt="JCubero Photography" class="gate-logo" />
+      <p class="gate-eyebrow">Entrega Digital de Eventos</p>
+      <h1>Área de Clientes</h1>
+      <p class="gate-text">Ingresa el código o pega el enlace privado de tu evento para ver y descargar tus fotografías sin registrarte.</p>
+
+      <form id="portalForm" class="pin-form" style="max-width:380px;" autocomplete="off">
+        <label for="portalCodeInput" class="sr-only">Código o enlace de tu galería</label>
+        <input id="portalCodeInput" class="input" type="text" placeholder="Ej: 15-britany-2026" style="text-align:center;" required />
+        <button type="submit" class="btn btn-gold">Abrir mi galería</button>
+      </form>
+
+      <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
+        <a href="?g=demo&view=book&preview=1" class="btn btn-outline btn-sm">Ver ejemplo de entrega (Modo Libro)</a>
+      </div>
+
+      <div class="gate-fee-box" style="margin-bottom:0;">
+        <strong>Vigencia de entregas:</strong> tus fotografías permanecen disponibles en línea durante <strong>6 meses</strong>. Si deseas reactivar una galería vencida, tiene un costo adicional de <strong>₡15,000 colones</strong> por <strong>6 meses más</strong>.
+      </div>
+
+      <div id="portalContacts" class="contact-grid"></div>
+    </div>
+  </section>
+
   <!-- PIN Gate Screen -->
   <section id="screenPin" class="gate-screen" hidden>
     <img id="pinBgImg" class="gate-bg" alt="" />
@@ -197,7 +224,7 @@
         </div>
         <div class="footer-bottom">
           <span>© 2026 JCubero Photography. Todos los derechos reservados.</span>
-          <a href="admin.html">Acceso administrador</a>
+          <a href="admin.html" id="footerAdminLink">Acceso administrador</a>
         </div>
       </div>
     </footer>

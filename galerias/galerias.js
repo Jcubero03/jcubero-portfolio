@@ -18,8 +18,10 @@
   // Estado
   const params = new URLSearchParams(window.location.search);
   const slug = (params.get('g') || '').trim().toLowerCase();
+  const requestedView = (params.get('view') || '').trim().toLowerCase();
+  const isPreview = params.get('preview') === '1';
   const state = {
-    slug: slug || 'demo',
+    slug: slug,
     meta: null,
     photos: [],
     view: 'grid',
@@ -57,6 +59,7 @@
 
   function showScreen(name) {
     $('screenLoading').hidden = name !== 'loading';
+    $('screenPortal').hidden = name !== 'portal';
     $('screenPin').hidden = name !== 'pin';
     $('screenStatus').hidden = name !== 'status';
     $('galleryApp').hidden = name !== 'gallery';
@@ -301,8 +304,10 @@
     // Marca de agua
     $('galMain').classList.toggle('has-watermark', Boolean(meta.watermark));
 
-    // Demo ribbon
-    $('demoBanner').hidden = !meta.isDemo;
+    // Demo ribbon (oculta en vista de muestra pública desde el portafolio)
+    $('demoBanner').hidden = !meta.isDemo || isPreview;
+    const footerAdmin = $('footerAdminLink');
+    if (footerAdmin) footerAdmin.hidden = isPreview;
     $('btnHeaderPolicies').hidden = false;
 
     // Vistas permitidas
@@ -312,7 +317,11 @@
     document.querySelectorAll('.view-btn').forEach((btn) => {
       btn.hidden = !allowed.includes(btn.dataset.view);
     });
-    state.view = allowed.includes(meta.defaultView) ? meta.defaultView : allowed[0];
+    if (requestedView && allowed.includes(requestedView)) {
+      state.view = requestedView;
+    } else {
+      state.view = allowed.includes(meta.defaultView) ? meta.defaultView : allowed[0];
+    }
 
     // Favoritas
     const favBtn = $('btnFilterFavs');
@@ -323,13 +332,16 @@
     renderView();
 
     // Mostrar modal de políticas al entrar si está activo y no aceptado antes
-    if (meta.requirePolicies) {
+    if (meta.requirePolicies && !isPreview) {
       const key = `jcubero_pol_ok_${state.slug}`;
       let accepted = false;
       try { accepted = localStorage.getItem(key) === '1'; } catch {}
       if (!accepted) {
         openPoliciesModal(true);
       }
+    }
+    if (isPreview && requestedView === 'book') {
+      setTimeout(() => $('galToolbarWrap').scrollIntoView({ behavior: 'smooth', block: 'start' }), 220);
     }
   }
 
@@ -807,6 +819,35 @@
     }
   });
 
+  // Formulario Área de Clientes (acepta código corto o URL completa)
+  const portalForm = $('portalForm');
+  if (portalForm) {
+    portalForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let raw = $('portalCodeInput').value.trim();
+      if (!raw) return;
+      try {
+        if (raw.includes('http://') || raw.includes('https://') || raw.includes('?g=')) {
+          const u = new URL(raw.startsWith('http') ? raw : `https://jcuberophotography.com/galerias/${raw}`);
+          const extracted = u.searchParams.get('g');
+          if (extracted) raw = extracted;
+        }
+      } catch {}
+      const clean = raw.toLowerCase().replace(/[^a-z0-9-_]/g, '');
+      if (!clean) {
+        toast('Escribe un código de galería válido');
+        return;
+      }
+      window.location.search = `?g=${encodeURIComponent(clean)}`;
+    });
+  }
+
   // Iniciar
-  loadGallery('');
+  if (!slug) {
+    document.title = 'Área de Clientes | JCubero Photography';
+    renderContacts($('portalContacts'));
+    showScreen('portal');
+  } else {
+    loadGallery('');
+  }
 })();
