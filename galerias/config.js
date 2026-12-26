@@ -7,7 +7,7 @@
 window.JCUBERO_GALLERY_CONFIG = {
   // Pega aquí la URL de tu aplicación web de Google Apps Script (termina en /exec).
   // Mientras esté vacía, el portal funciona en Modo Demo usando fotos reales de tu portafolio.
-  APPS_SCRIPT_URL: "",
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxrVSL9gLa5MXkbv1LILaV5_ZeZDND5xfGU2wSx-3mdler5dfdqehMwkVUXCKGiiC__/exec",
 
   brand: {
     name: "JCubero Photography",
