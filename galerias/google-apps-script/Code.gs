@@ -45,7 +45,8 @@ const HEADERS = [
   'status',             // 'active' | 'paused'
   'createdAt',          // ISO timestamp
   'updatedAt',          // ISO timestamp
-  'notes'               // Notas internas solo visibles para Admin
+  'notes',              // Notas internas solo visibles para Admin
+  'showInShowcase'      // true | false — mostrar portada en muro público de Clientes
 ];
 
 /**
@@ -87,6 +88,10 @@ function doGet(e) {
 
     if (action === 'get') {
       return handleGetGallery_(params.g || '', params.pin || '');
+    }
+
+    if (action === 'showcase') {
+      return handlePublicShowcase_();
     }
 
     if (action === 'list') {
@@ -265,6 +270,46 @@ function publicMeta_(g) {
   };
 }
 
+// ── Muro público de portadas (Clientes) ──────────────────────────────────────
+
+function handlePublicShowcase_() {
+  const sheet = getSheet_();
+  const lastRow = sheet.getLastRow();
+  if (lastRow <= 1) return json_({ ok: true, galleries: [] });
+
+  const values = sheet.getRange(2, 1, lastRow - 1, HEADERS.length).getValues();
+  const list = [];
+  for (let i = 0; i < values.length; i++) {
+    const g = rowToObj_(values[i]);
+    if (!g.slug) continue;
+    if (String(g.status || 'active').toLowerCase() === 'paused') continue;
+    if (isExpired_(g.expiresAt)) continue;
+
+    const hasPin = Boolean(String(g.pin || '').trim());
+    // Por seguridad: si la columna aún está vacía, solo mostrar automáticamente si tiene PIN.
+    const rawFlag = g.showInShowcase;
+    const isVisible = rawFlag === '' || rawFlag === null || typeof rawFlag === 'undefined'
+      ? hasPin
+      : toBool_(rawFlag, false);
+    if (!isVisible) continue;
+
+    const coverId = extractDriveId_(g.coverId);
+    list.push({
+      slug: g.slug,
+      title: g.title || 'Galería',
+      subtitle: g.subtitle || '',
+      category: g.category || 'Evento',
+      eventDate: formatDateStr_(g.eventDate),
+      coverUrl: coverId ? buildViewUrl_(coverId, 1200) : '',
+      coverPosition: g.coverPosition || 'center 25%',
+      hasPin: hasPin,
+      expiresAt: formatDateStr_(g.expiresAt)
+    });
+  }
+  list.sort((a, b) => String(b.eventDate || '').localeCompare(String(a.eventDate || '')));
+  return json_({ ok: true, galleries: list });
+}
+
 // ── Lógica de administrador ──────────────────────────────────────────────────
 
 function handleAdminList_() {
@@ -285,6 +330,10 @@ function handleAdminList_() {
     obj.allowFavorites = toBool_(obj.allowFavorites, true);
     obj.requirePolicies = toBool_(obj.requirePolicies, true);
     obj.watermark = toBool_(obj.watermark, false);
+    const hasPin = Boolean(String(obj.pin || '').trim());
+    obj.showInShowcase = obj.showInShowcase === '' || obj.showInShowcase === null || typeof obj.showInShowcase === 'undefined'
+      ? hasPin
+      : toBool_(obj.showInShowcase, false);
     obj.coverUrl = obj.coverId ? buildViewUrl_(extractDriveId_(obj.coverId), 900) : '';
     try {
       obj.allowedViews = JSON.parse(obj.allowedViews || '["grid","list","book"]');
@@ -333,7 +382,8 @@ function handleAdminSave_(input) {
     status: input.status === 'paused' ? 'paused' : 'active',
     createdAt: existing ? (existing.data.createdAt || nowIso) : nowIso,
     updatedAt: nowIso,
-    notes: String(input.notes || '').trim()
+    notes: String(input.notes || '').trim(),
+    showInShowcase: Boolean(input.showInShowcase === true)
   };
 
   const sheet = getSheet_();
@@ -454,6 +504,8 @@ function getSheet_() {
     sheet = ss.insertSheet(SHEET_NAME);
     sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
     sheet.setFrozenRows(1);
+  } else if (sheet.getLastColumn() < HEADERS.length) {
+    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
   }
   return sheet;
 }

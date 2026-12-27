@@ -92,5 +92,46 @@ window.JCUBERO_GALLERY_CONFIG = {
         isDemo: true
       }
     }
-  }
+  },
+
+  // Tarjetas de muestra que se ven en /galerias/ mientras aún no haya galerías reales
+  // marcadas como "Mostrar portada en muro de Clientes" (o antes de actualizar Code.gs).
+  showcaseSamples: [
+    {
+      slug: "demo",
+      title: "Boda Josuany & Luis",
+      subtitle: "Alajuela, Costa Rica",
+      category: "Boda",
+      eventDate: "2026-11-28",
+      coverUrl: "../assets/galeria/hero.jpg",
+      coverPosition: "center 26%",
+      hasPin: false,
+      isSampleOpen: true,
+      href: "?g=demo&view=book&preview=1"
+    },
+    {
+      slug: "demo-pin",
+      title: "15 Años · Gala Nocturna",
+      subtitle: "San Carlos, Alajuela",
+      category: "15 Años",
+      eventDate: "2026-10-18",
+      coverUrl: "../assets/galeria/15anos-01.jpg",
+      coverPosition: "center 22%",
+      hasPin: true,
+      isSampleLocked: true,
+      href: "?g=demo-pin"
+    },
+    {
+      slug: "demo-pin",
+      title: "Pasión Equina · Tope",
+      subtitle: "Zona Norte, Costa Rica",
+      category: "Equino",
+      eventDate: "2026-09-12",
+      coverUrl: "../assets/galeria/equina-01.jpg",
+      coverPosition: "center 30%",
+      hasPin: true,
+      isSampleLocked: true,
+      href: "?g=demo-pin"
+    }
+  ]
 };

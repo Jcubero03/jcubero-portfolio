@@ -305,6 +305,7 @@
     $('fAllowFavs').checked = true;
     $('fRequirePolicies').checked = true;
     $('fWatermark').checked = false;
+    $('fShowInShowcase').checked = true;
     $('coverPickerWrap').hidden = true;
     $('coverPicker').innerHTML = '';
     $('folderStatus').textContent = 'Se leerán automáticamente todas las imágenes dentro de la carpeta.';
@@ -334,6 +335,7 @@
     $('fAllowFavs').checked = g.allowFavorites !== false;
     $('fRequirePolicies').checked = g.requirePolicies !== false;
     $('fWatermark').checked = Boolean(g.watermark);
+    $('fShowInShowcase').checked = typeof g.showInShowcase === 'boolean' ? g.showInShowcase : Boolean(g.pin);
     $('fPoliciesText').value = g.policiesText || '';
     $('fNotes').value = g.notes || '';
     $('coverPickerWrap').hidden = true;
@@ -434,6 +436,7 @@
       allowFavorites: $('fAllowFavs').checked,
       requirePolicies: $('fRequirePolicies').checked,
       watermark: $('fWatermark').checked,
+      showInShowcase: $('fShowInShowcase').checked,
       policiesText: $('fPoliciesText').value.trim(),
       status: $('fStatus').value,
       notes: $('fNotes').value.trim()
@@ -442,6 +445,11 @@
     if (!payload.title || !payload.slug) {
       toast('Completa el nombre de la galería');
       return;
+    }
+
+    if (payload.showInShowcase && !payload.pin) {
+      const okPublic = confirm('Esta galería se mostrará en el muro de Clientes y NO tiene PIN.\n\nCualquier visitante podrá abrirla y ver las fotos.\n¿Deseas guardarla así o prefieres darle Cancelar para ponerle un PIN?');
+      if (!okPublic) return;
     }
 
     // Modo Demo Local

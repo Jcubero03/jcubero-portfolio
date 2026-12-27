@@ -50,7 +50,8 @@
     play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
     pause: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>',
     prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>',
-    next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>'
+    next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
   };
 
   // DOM helpers
@@ -842,11 +843,124 @@
     });
   }
 
-  // Iniciar
-  if (!slug) {
-    document.title = 'Área de Clientes | JCubero Photography';
+  // ── Muro público de portadas (/galerias/) ──────────────────────────────────
+  let showcaseItems = [];
+  let showcaseFilter = 'all';
+
+  async function loadShowcase() {
+    document.title = 'Galerías de Clientes | JCubero Photography';
     renderContacts($('portalContacts'));
     showScreen('portal');
+    $('showcaseGrid').innerHTML = '<div class="empty-state" style="grid-column:1/-1;padding:36px 0;"><div class="spinner"></div><p>Cargando galerías...</p></div>';
+
+    let items = [];
+    let isSample = false;
+
+    if (API_URL) {
+      try {
+        const url = new URL(API_URL);
+        url.searchParams.set('action', 'showcase');
+        const res = await fetch(url.toString(), { method: 'GET' });
+        const data = await res.json();
+        if (data.ok && Array.isArray(data.galleries) && data.galleries.length) {
+          items = data.galleries;
+        }
+      } catch (err) {
+        console.warn('Showcase fetch fallback:', err);
+      }
+    }
+
+    // Fallback: galerías locales creadas en demo o tarjetas de muestra
+    if (!items.length) {
+      if (!API_URL) {
+        const localList = getLocalDemoGalleries().filter((g) => g.showInShowcase && g.status !== 'paused');
+        if (localList.length) {
+          items = localList.map((g) => ({
+            slug: g.slug,
+            title: g.title,
+            subtitle: g.subtitle || '',
+            category: g.category || 'Evento',
+            eventDate: g.eventDate || '',
+            coverUrl: g.coverUrl || '../assets/galeria/hero.jpg',
+            coverPosition: g.coverPosition || 'center 25%',
+            hasPin: Boolean(g.pin)
+          }));
+        }
+      }
+      if (!items.length) {
+        items = Array.isArray(CFG.showcaseSamples) ? CFG.showcaseSamples : [];
+        isSample = true;
+      }
+    }
+
+    showcaseItems = items;
+    $('portalSampleHint').hidden = !isSample;
+    renderShowcaseFilters();
+    renderShowcaseGrid();
+  }
+
+  function renderShowcaseFilters() {
+    const wrap = $('portalFilters');
+    const cats = [...new Set(showcaseItems.map((x) => (x.category || '').trim()).filter(Boolean))];
+    if (cats.length < 2) {
+      wrap.hidden = true;
+      return;
+    }
+    wrap.hidden = false;
+    wrap.innerHTML = ['all', ...cats].map((c) => {
+      const label = c === 'all' ? 'Todas' : esc(c);
+      const active = showcaseFilter === c ? 'is-active' : '';
+      return `<button type="button" class="filter-chip ${active}" data-cat="${esc(c)}">${label}</button>`;
+    }).join('');
+    wrap.querySelectorAll('[data-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        showcaseFilter = btn.dataset.cat;
+        renderShowcaseFilters();
+        renderShowcaseGrid();
+      });
+    });
+  }
+
+  function renderShowcaseGrid() {
+    const grid = $('showcaseGrid');
+    const list = showcaseFilter === 'all'
+      ? showcaseItems
+      : showcaseItems.filter((x) => (x.category || '').trim() === showcaseFilter);
+
+    if (!list.length) {
+      grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><h3>No hay galerías en esta categoría</h3></div>';
+      return;
+    }
+
+    grid.innerHTML = list.map((g) => {
+      const href = g.href || `?g=${encodeURIComponent(g.slug)}`;
+      const dateTxt = g.eventDate ? formatDateEs(g.eventDate) : '';
+      const metaLine = [g.category || 'Evento', dateTxt].filter(Boolean).join(' · ');
+      const badgeHtml = g.hasPin
+        ? `<span class="showcase-badge">${SVG.lock} Privada</span>`
+        : g.isSampleOpen
+          ? `<span class="showcase-badge is-open">Muestra</span>`
+          : `<span class="showcase-badge is-open">Ver galería</span>`;
+      const ctaTxt = g.hasPin ? 'Ingresar código →' : 'Explorar álbum →';
+      const cover = g.coverUrl || '../assets/galeria/hero.jpg';
+      const pos = g.coverPosition || 'center 25%';
+
+      return `
+        <a class="showcase-card" href="${esc(href)}" aria-label="${esc(g.title)}">
+          <img src="${esc(cover)}" alt="${esc(g.title)}" style="object-position:${esc(pos)};" loading="lazy" decoding="async" />
+          ${badgeHtml}
+          <div class="showcase-info">
+            <span class="showcase-meta">${esc(metaLine)}</span>
+            <h2 class="showcase-title">${esc(g.title)}</h2>
+            <span class="showcase-cta">${ctaTxt}</span>
+          </div>
+        </a>`;
+    }).join('');
+  }
+
+  // Iniciar
+  if (!slug) {
+    loadShowcase();
   } else {
     loadGallery('');
   }
