@@ -432,7 +432,8 @@ button {
   display: none;
 }
 
-.gallery-item.span-2 {
+.gallery-item.span-2,
+.gallery-item.span-2-desktop {
   grid-column: span 2;
 }
 
@@ -1129,6 +1130,10 @@ button {
     grid-column: span 2;
     aspect-ratio: 16 / 9;
   }
+  .gallery-item.span-2-desktop {
+    grid-column: span 1;
+    aspect-ratio: 4 / 3;
+  }
   .service-row {
     grid-template-columns: 48px 1fr;
     gap: 10px 16px;
@@ -1196,7 +1201,8 @@ button {
     grid-auto-rows: auto;
   }
   .gallery-item,
-  .gallery-item.span-2 {
+  .gallery-item.span-2,
+  .gallery-item.span-2-desktop {
     grid-column: span 1;
     aspect-ratio: 4 / 3;
     height: auto;
