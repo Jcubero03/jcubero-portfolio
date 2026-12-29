@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /galerias/
+Disallow: /reels-cdn/
 
 Sitemap: https://jcuberophotography.com/sitemap.xml
